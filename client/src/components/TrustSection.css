@@ -1,0 +1,29 @@
+.trust { background: var(--color-bg-section); }
+.credentials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 60px; }
+.credential-card { background: var(--color-white); border-radius: var(--radius-md); padding: 32px 24px; text-align: center; box-shadow: var(--shadow-sm); transition: all var(--transition-base); opacity: 0; transform: translateY(20px); }
+.visible .credential-card { animation: fadeInUp 0.6s ease forwards; }
+.credential-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.credential-icon { width: 60px; height: 60px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: var(--color-primary-pale); color: var(--color-primary); border-radius: var(--radius-md); }
+.credential-card h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--color-dark); }
+.credential-card p { font-size: 0.9rem; color: var(--color-text-light); line-height: 1.6; }
+.founder-section { background: var(--color-white); border-radius: var(--radius-lg); padding: 48px; margin-bottom: 60px; box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+.founder-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-primary); }
+.founder-content { display: flex; gap: 40px; align-items: flex-start; }
+.founder-avatar { flex-shrink: 0; width: 100px; height: 100px; border-radius: var(--radius-full); background: var(--color-primary-pale); color: var(--color-primary); display: flex; align-items: center; justify-content: center; }
+.founder-text h3 { font-size: 1.4rem; margin-bottom: 16px; color: var(--color-dark); }
+.founder-text p { font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
+.founder-credentials { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+.founder-credentials span { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--color-primary); padding: 6px 14px; background: var(--color-primary-pale); border-radius: var(--radius-xl); }
+.testimonials-carousel { text-align: center; }
+.testimonials-title { font-size: 1.4rem; margin-bottom: 32px; color: var(--color-dark); }
+.testimonial-wrapper { position: relative; min-height: 200px; max-width: 700px; margin: 0 auto; }
+.testimonial-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; display: flex; flex-direction: column; justify-content: center; }
+.testimonial-slide.active { opacity: 1; }
+.testimonial-quote { font-size: 1.15rem; font-style: italic; color: var(--color-text); line-height: 1.8; margin-bottom: 20px; }
+.testimonial-author strong { display: block; font-size: 0.95rem; color: var(--color-dark); }
+.testimonial-author span { font-size: 0.85rem; color: var(--color-text-light); }
+.testimonial-dots { display: flex; gap: 10px; justify-content: center; margin-top: 24px; }
+.testimonial-dot { width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--color-border); transition: all var(--transition-base); border: none; cursor: pointer; padding: 0; }
+.testimonial-dot.active { background: var(--color-primary); width: 28px; border-radius: 5px; }
+@media (max-width: 900px) { .credentials-grid { grid-template-columns: repeat(2, 1fr); } .founder-content { flex-direction: column; align-items: center; text-align: center; } .founder-section { padding: 32px 24px; } .founder-credentials { justify-content: center; } }
+@media (max-width: 600px) { .credentials-grid { grid-template-columns: 1fr; } }

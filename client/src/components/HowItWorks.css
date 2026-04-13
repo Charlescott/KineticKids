@@ -1,0 +1,12 @@
+.how-it-works { background: var(--color-white); position: relative; }
+.steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; margin-bottom: 50px; }
+.step-card { position: relative; background: var(--color-bg-section); border-radius: var(--radius-lg); padding: 40px 32px; text-align: center; transition: all var(--transition-base); opacity: 0; transform: translateY(30px); }
+.visible .step-card { animation: fadeInUp 0.6s ease forwards; }
+.step-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.step-number-badge { position: absolute; top: -16px; left: 32px; background: var(--gradient-primary); color: var(--color-white); font-family: var(--font-heading); font-weight: 800; font-size: 0.85rem; padding: 6px 16px; border-radius: var(--radius-xl); }
+.step-icon { width: 64px; height: 64px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; background: var(--color-primary-pale); color: var(--color-primary); border-radius: var(--radius-md); }
+.step-title { font-size: 1.3rem; margin-bottom: 12px; color: var(--color-dark); }
+.step-description { font-size: 0.95rem; color: var(--color-text-light); line-height: 1.7; margin-bottom: 16px; }
+.step-detail { display: inline-block; font-size: 0.85rem; font-weight: 700; color: var(--color-primary); padding: 4px 14px; background: var(--color-primary-pale); border-radius: var(--radius-xl); }
+.how-it-works-cta { text-align: center; }
+@media (max-width: 900px) { .steps-container { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto 50px; } }

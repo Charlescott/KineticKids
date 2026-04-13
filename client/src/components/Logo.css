@@ -1,0 +1,7 @@
+.logo { display: inline-flex; align-items: center; background: none; }
+.logo-vertical { flex-direction: column; }
+.logo-image { display: block; object-fit: contain; }
+.logo-image-small { height: 64px; width: auto; }
+.logo-image-default { height: 80px; width: auto; }
+.logo-image-large { height: 120px; width: auto; }
+.logo-image-hero { height: 280px; width: auto; max-width: 100%; filter: drop-shadow(0 8px 40px rgba(91, 164, 181, 0.3)); }

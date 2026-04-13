@@ -1,0 +1,40 @@
+.top-bar { background: var(--color-dark); color: rgba(255,255,255,0.7); font-size: 0.8rem; padding: 8px 0; }
+.top-bar-content { display: flex; justify-content: space-between; align-items: center; }
+.top-bar-item { display: flex; align-items: center; gap: 6px; }
+.top-bar-item a { color: rgba(255,255,255,0.7); }
+.top-bar-item a:hover { color: var(--color-primary-light); }
+
+.site-header { position: sticky; top: 0; z-index: 1000; }
+.navbar { background: var(--color-white); transition: all var(--transition-base); border-bottom: 1px solid transparent; }
+.navbar-scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.navbar-content { display: flex; align-items: center; justify-content: space-between; height: var(--nav-height); }
+.navbar-logo { display: flex; align-items: center; z-index: 1001; }
+
+.navbar-links { display: flex; align-items: center; gap: 32px; }
+.navbar-links a, .nav-link-btn {
+  font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; color: var(--color-text);
+  position: relative; background: none; border: none; cursor: pointer; padding: 0;
+}
+.navbar-links a::after, .nav-link-btn::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--color-primary); transition: width var(--transition-base); border-radius: 1px;
+}
+.navbar-links a:hover::after, .nav-link-btn:hover::after, .navbar-links a.active::after, .nav-link-btn.active::after { width: 100%; }
+.navbar-links a:hover, .nav-link-btn:hover, .navbar-links a.active, .nav-link-btn.active { color: var(--color-primary); }
+.nav-cta { margin-left: 8px; }
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { color: var(--color-white) !important; }
+.navbar-toggle { display: none; background: none; color: var(--color-dark); z-index: 1001; }
+
+@media (max-width: 900px) {
+  .top-bar-content { flex-direction: column; gap: 4px; text-align: center; }
+  .navbar-toggle { display: block; }
+  .navbar-links {
+    position: fixed; top: 0; right: -100%; width: 80%; max-width: 360px; height: 100vh;
+    background: var(--color-white); flex-direction: column; justify-content: center; gap: 24px;
+    padding: 40px; box-shadow: var(--shadow-xl); transition: right var(--transition-base); z-index: 1000;
+  }
+  .navbar-links-open { right: 0; }
+  .navbar-links a, .nav-link-btn { font-size: 1.2rem; }
+  .nav-cta { margin-left: 0; width: 100%; text-align: center; }
+}
